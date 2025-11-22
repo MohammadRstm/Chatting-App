@@ -5,9 +5,10 @@ $apis = [
         "login"=>"login",
         "signup" => "signup",
         "editProfile"=>"editProfile",
+        "getUserInfo" => "getUserData"
     ]],
     "message" => ["controller" => "messageController" , "reqMethod" =>[
-        "sendMessage" => "sendMessage",
+        "saveMessage" => "saveMessage",
         "getMessages" => "fetchMessages",// fetch all messages on load
         "getNewMessages" => "getNewMessages",// get new messages being sent (long polling)
         "getMessagesSummary" => "getMessagesAiSummary"

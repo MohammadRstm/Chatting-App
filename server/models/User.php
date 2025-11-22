@@ -73,6 +73,22 @@ class User extends Model {
     }
 
 
+    public static function findByEmail($connection , $email){
+        $sql = "SELECT * FROM users WHERE email = ?";
+        $query = $connection->prepare($sql);
+        $query->bind_param("s" , $email);
+
+        $query->execute();
+
+        $result = $query->get_result();
+        if($result->num_rows === 1){
+            return $result->fetch_assoc();
+        }else{
+            return null;
+        }
+    }
+
+
     public function toArray(): array {
         return [
             "id" => $this->id,

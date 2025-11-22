@@ -7,7 +7,6 @@ require_once __DIR__ . "/services/responseService.php";
 // achieve long polling ->
 // make edit and delete model crud op non static
 
-
 $base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
 $request = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
