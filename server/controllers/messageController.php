@@ -30,7 +30,7 @@ class MessageController{
 
         try{
             $allMessages = MessageService::getAllMessages($userId , $receiverId);
-            ResponseService::okResponse();
+            ResponseService::okResponse($allMessages);
         }catch(Exception $ex){
             logMessage("FAILED TO GET ALL MESSAGES | ". $ex->getMessage());
             ResponseService::errorResponse("Failed to get all messages");
@@ -48,7 +48,6 @@ class MessageController{
             ResponseService::errorResponse("Failed to get AI summary");
         }
     }
-
 
     public static function getNewMessages($userId , $receiverId){
         if(!$userId || !$receiverId){

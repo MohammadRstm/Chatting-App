@@ -1,6 +1,8 @@
 <?php
 
 require_once __DIR__ ."/../models/User.php";
+require_once __DIR__ ."/../database/connection.php";
+require_once __DIR__ ."/../utils/checkIfUserExists.php";
 
 class UserService{
 
@@ -28,14 +30,14 @@ class UserService{
     public static function signup($signupInfo){
         global $conn;
 
-        $firstName = trim($signupInfo["fullName"]);
+        $fullName = trim($signupInfo["fullName"]);
         $email = trim($signupInfo["email"]);
         $password = $signupInfo["password"];
 
 
         // name check
-        if(empty($firstName) || empty($lastName)){
-            throw new Exception("First name & last name can't be empty");
+        if(empty($fullName)){
+            throw new Exception("Full name can't be empty");
         }
 
         if(empty($email)){
@@ -54,7 +56,7 @@ class UserService{
         $newUserData = [
             "password" => $hashedPassword,
             "email" => $email,
-            "fullName" => $firstName,
+            "full_name" => $fullName,
         ];
 
         // register user

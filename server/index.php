@@ -3,9 +3,15 @@ require_once __DIR__ . "/routes/apis.php";
 require_once __DIR__ . "/logs/logMessage.php";
 require_once __DIR__ . "/services/responseService.php";
 
-// objectives 
-// achieve long polling ->
-// make edit and delete model crud op non static
+// TESTING :
+//  USER CONTROLLER => SIGNUP -> PASSED
+//                     LOGIN -> PASSED
+//                     GETUSERDATA -> PASSED
+//                     EDITPROFILE -> PENDING
+// MESSAGE CONTROLLER => SAVE MESSAGE -> PASSED
+//                       GETMESSAGES -> PASSED
+//                       GETAISUMMARY -> PASSED
+//                       GETNEWMESSAGES -> PASSED                                                                                                                                                                      
 
 $base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
 $request = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);

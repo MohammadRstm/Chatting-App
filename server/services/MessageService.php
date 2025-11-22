@@ -1,8 +1,9 @@
 <?php
 require_once __DIR__ ."/../utils/checkIfUserExists.php";
 require_once __DIR__ ."/../models/Message.php";
+require_once __DIR__ ."/../models/User.php";
 require_once __DIR__ ."/../database/connection.php";
-require_once __DIR__ ."/openAiServices/MessagesAiServices.php";
+require_once __DIR__ ."/openAiServices/MessageAiServices.php";
 
 
 class MessageService{
@@ -38,6 +39,8 @@ class MessageService{
         checkIfUserExists($userId);
         checkIfUserExists($receiverId);
 
+        if(trim($text) === "") throw new Exception("Text can't be empty");
+
         $newMessageData = [
             "senderId" => $userId,
             "receiverId" => $receiverId,
@@ -51,26 +54,33 @@ class MessageService{
     public static function getMessageAiSummary($userId , $receiverId , $numberOfMessages){
         global $conn;
 
-        checkIfUserExists($userId);
-        checkIfUserExists($receiverId);
+        $sender = checkIfUserExists($userId);
+        $receiver = checkIfUserExists($receiverId);
 
         if($numberOfMessages <= 0) throw new Exception("Number of messages must be greater than 0");
 
-        $aiSummary = static::getAiSummary($conn , $userId , $receiverId , $numberOfMessages);
+        $aiSummary = static::getAiSummary($conn , $sender , $receiver , $numberOfMessages);
         
         return $aiSummary;
     }
 
-    private static function getAiSummary($conn , $userId , $receiverId , $numberOfMessages){
-        $latestMessages = static::getLatestMessages($conn , $userId , $receiverId , $numberOfMessages);
-        $aiSummary = MessageAiService::getAiSummary($latestMessages);
+    private static function getAiSummary($conn , $sender , $receiver , $numberOfMessages){
+        $messagesInfo = static::getLatestMessages($conn , $sender, $receiver , $numberOfMessages);
+        $aiSummary = MessageAiService::getAiSummary($messagesInfo);
         return $aiSummary;
     }
 
-    private static function getLatestMessages($conn ,$userId , $receiverId , $numberOfMessages){
-        $latestMessages = Message::getSpecificMessages($conn , $userId , $receiverId , $numberOfMessages);
+    private static function getLatestMessages($conn ,$sender , $receiver , $numberOfMessages){
+        $latestMessages = Message::getSpecificMessages($conn , $sender->getId()  , $receiver->getId() , $numberOfMessages);
         if($latestMessages === null) throw new Exception("Failed to get latest messages");
-        return $latestMessages;
+
+        $messagesInfo = [
+            "latestMessages" => $latestMessages,
+            "senderFullName" => $sender->getFullName(),
+            "receiverFullName" => $receiver->getFullName()
+        ];
+
+        return $messagesInfo;
     }
 
 }

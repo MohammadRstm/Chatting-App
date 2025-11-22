@@ -1,6 +1,9 @@
 <?php
 
-
+require_once __DIR__ ."/../services/responseService.php";
+require_once __DIR__ ."/../logs/logMessage.php";
+require_once __DIR__. "/../utils/getBodyData.php";
+require_once __DIR__ ."/../services/userService.php";
 
 
 class UserController{
@@ -18,8 +21,13 @@ class UserController{
         }
         
         try{
-            $userInfo = UserServices::login($loginInfo);
-            ResponseService::okResponse($userInfo);
+            $userInfo = UserService::login($loginInfo);
+            $token = [
+                "fullName" => $userInfo["full_name"],
+                "id"=> $userInfo["id"],
+                "email" => $userInfo["email"]
+            ];
+            ResponseService::okResponse($token);
         }catch(Exception $ex){
             logMessage("USER CONTROLLER | LOGIN | ". $ex->getMessage());
             ResponseService::errorResponse("Failed to login user, " .$ex->getMessage());
@@ -36,13 +44,12 @@ class UserController{
         $signupInfo = $data["signupInfo"];
 
         if(!isset($signupInfo["email"]) || !isset($signupInfo["password"]) ||
-        !isset($signupInfo["firstName"]) || !isset($signupInfo["lastName"]) ||
-        !isset($signupInfo["birthDate"])){
+        !isset($signupInfo["fullName"])){
             ResponseService::errorResponse("Missing required feilds" , 400);
         }
         
         try{
-            $inserted_id = UserServices::signup($signupInfo);
+            $inserted_id = UserService::signup($signupInfo);
             ResponseService::okResponse($inserted_id);
         }catch(Exception $ex){
             logMessage("USER CONTROLLER | REGISTER USER | ". $ex->getMessage());
@@ -71,6 +78,19 @@ class UserController{
         }catch(Exception $ex){
             logMessage("USER CONTROLLER | EDIT PROFILE | ". $ex->getMessage());
             ResponseService::errorResponse("Failed to edit user's profile");
+        }
+    }
+    
+    public static function getUserData($userId){
+        if(!$userId){
+            ResponseService::errorResponse("user id not provided" , 400);
+        } 
+        try{
+            $user = UserService::getUserData($userId);
+            ResponseService::okResponse($user);
+        }catch(Exception $ex){
+            logMessage("USER CONTROLLER | GET USER DATA | ". $ex->getMessage());
+            ResponseService::errorResponse("Failed to get user's data");
         }
 
     }

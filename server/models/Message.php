@@ -10,11 +10,13 @@ class Message extends Model
     private string $text;
     private string $createdAt;
 
+    protected static string $table = "messages";
+
     public function __construct($data) {
-        $this->senderUserId = $data["senderUserId"] ?? 0;
-        $this->receiverUserId = $data["receiverUserId"] ?? 0;
+        $this->senderUserId = $data["senderId"] ?? 0;
+        $this->receiverUserId = $data["receiverId"] ?? 0;
         $this->text = $data["text"] ?? "";
-        $this->createdAt = $data["createdAt"] ? "" : date("Y-m-d H:i:s");
+        $this->createdAt = $data["created_at"] ?? date("Y-m-d H:i:s");
     }
 
     public function getId(): ?int
@@ -101,13 +103,9 @@ class Message extends Model
     public static function getNewMessages($conn , $userId , $receiverId , $lastMessageTime){
         $sql = "SELECT * FROM messages
                 WHERE (
-                    sender_user_id = ? and
-                    receiver_user_id = ?
-                )
+                (sender_user_id = ? and receiver_user_id = ?)
                 OR
-                (
-                    sender_user_id = ? and
-                    receiver_user_id = ?
+                (sender_user_id = ? and receiver_user_id = ?)
                 )
                 and created_at > ?
                 ORDER BY  created_at ASC ;";
@@ -131,21 +129,21 @@ class Message extends Model
     }
 
     public static function getSpecificMessages($conn , $userId , $receiverId , $numberOfMessages){
-         $sql = "SELECT * FROM(
-                    SELECT * FROM messages
-                    WHERE (
-                        sender_user_id = ? and
-                        receiver_user_id = ?
-                    )
-                    OR
-                    (
-                        sender_user_id = ? and
-                        receiver_user_id = ?
-                    )
-                    ORDER BY  created_at DESC ;
-                    LIMIT ?
-                )      
-                ORDER BY created_at ASC;";
+        $sql = "SELECT 
+                lm.*
+                FROM (
+                SELECT * FROM messages
+                WHERE (
+                    sender_user_id = ? AND receiver_user_id = ?
+                )
+                OR (
+                    sender_user_id = ? AND receiver_user_id = ?
+                )
+                ORDER BY created_at DESC
+                LIMIT ?
+            ) AS lm
+            ORDER BY lm.created_at ASC";
+        ";";
 
         $query = $conn->prepare($sql);
         $query->bind_param("iiiii" ,$userId , $receiverId,  $receiverId , $userId , $numberOfMessages);

@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ ."/../database/db_connection.php";
+require_once __DIR__ ."/../database/connection.php";
 require_once __DIR__ ."/../models/User.php";
 function checkIfUserExists($userId){
     global $conn;

@@ -16,7 +16,7 @@ class User extends Model {
 
     public function __construct(array $data) {
         $this->id = $data["id"] ?? null;
-        $this->fullName = $data["fullName"] ?? "";
+        $this->fullName = $data["full_name"] ?? "";
         $this->pictureUrl = $data["pictureUrl"] ?? "";
         $this->email = $data["email"] ?? "";
         $this->password = $data["password"] ?? "";
@@ -88,11 +88,35 @@ class User extends Model {
         }
     }
 
+   public function save(mysqli $connection){
+        $objectData = [
+            "full_name"       => $this->getFullName(),
+            "email"           => $this->getEmail(),
+            "password"        => $this->getPassword(),
+            "profile_picture" => $this->getPictureUrl(),
+            "bio"             => $this->getBio(),
+        ];
+
+        $updatedAttr = [];
+        foreach ($objectData as $key => $value) {
+            if ($key === 'id') continue; // safety
+            $updatedAttr[$key] = $value;
+        }
+
+        if ($this->getId() !== null && !empty($this->getId())) {
+            return static::update($connection, $updatedAttr, $this->getId());
+        }
+
+        $newId = static::create($connection, $updatedAttr);
+        $this->setId($newId);
+        return $this->getId();
+    }
+
 
     public function toArray(): array {
         return [
             "id" => $this->id,
-            "firstName" => $this->fullName,
+            "fullName" => $this->fullName,
             "bio" => $this->bio,
             "pictureUrl" => $this->pictureUrl,
             "email" => $this->email,
