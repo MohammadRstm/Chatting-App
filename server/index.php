@@ -33,10 +33,10 @@ if(!empty($request) && !empty($reqMethod)){
         if(method_exists($controller_name , $method)){
             $controller_name::$method(...$params);
         }else{
-            echo ResponseService::errorResponse( ["message" => "Error: Method {$method} not found in {$controller_name}"]);
+            echo ResponseService::errorResponse ("Error: Method {$method} not found in {$controller_name}");
         }
     }else{
-        echo ResponseService::errorResponse(["message" => "Route Not Found"], 404 );
+        echo ResponseService::errorResponse("Route Not Found", 404 );
     }
 }
 ?>
