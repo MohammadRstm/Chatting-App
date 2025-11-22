@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ ."./../logs/logMessage.php";
+require_once __DIR__ ."/../logs/logMessage.php";
 
 $db_user = "root";
 $db_pass = "";
