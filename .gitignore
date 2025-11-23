@@ -1,3 +1,4 @@
 config.php
 ./logs/logs.log
 ./database/connection.php
+config.js
