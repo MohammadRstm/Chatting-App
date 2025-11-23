@@ -5,6 +5,7 @@ import { handleError } from "../utils/handleError.js";
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
 const loginBtn = document.getElementById("loginBtn");
+const popup = document.getElementById("error-popup"); 
 
 const onLogIn = () =>{
     loginBtn.addEventListener("click",async () => {
@@ -27,7 +28,7 @@ const onLogIn = () =>{
                 console.log("FAILED TO GET RESULTS |". results);
             }
         }catch(err){
-            handleError(err);
+            handleError(err , popup);
         }
     });
 }

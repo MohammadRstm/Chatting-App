@@ -284,3 +284,10 @@
 [2025-11-22 21:37:34] RAW CONTENT | {
     "summary": "Mohammad Rostom sent a message saying 'Hello' to Ali taha."
 }
+[2025-11-23 15:01:33] USER CONTROLLER | LOGIN | User not found
+[2025-11-23 15:01:41] USER CONTROLLER | LOGIN | User not found
+[2025-11-23 15:01:42] USER CONTROLLER | LOGIN | User not found
+[2025-11-23 15:02:35] USER CONTROLLER | LOGIN | User not found
+[2025-11-23 15:02:56] USER CONTROLLER | LOGIN | User not found
+[2025-11-23 15:05:08] USER CONTROLLER | LOGIN | User not found
+[2025-11-23 15:05:21] USER CONTROLLER | LOGIN | Wrong credentials

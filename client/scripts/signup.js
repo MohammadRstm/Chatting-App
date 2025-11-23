@@ -7,6 +7,8 @@ const fullNameInput = document.getElementById("fullName");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirmPassword");
+const popup = document.getElementById("error-popup"); 
+
 
 const onSignUp = () =>{
     signupBtn.addEventListener("click", async () => {
@@ -30,7 +32,7 @@ const onSignUp = () =>{
                 console.log("INVALID RESULTS " . resutls);
             }
         }catch(err){
-            handleError(err);
+            handleError(err , popup);
         }
     });
 
