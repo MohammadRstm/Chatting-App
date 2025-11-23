@@ -3,6 +3,7 @@
 require_once __DIR__ ."/../models/User.php";
 require_once __DIR__ ."/../database/connection.php";
 require_once __DIR__ ."/../utils/checkIfUserExists.php";
+require_once __DIR__ ."/activeUsersService.php";
 
 class UserService{
 
@@ -136,6 +137,11 @@ class UserService{
             }
         }
         return $uniqueName;
+    }
+
+    public static function setUserAsOffline($userId){
+        checkIfUserExists($userId);
+        ActiveUsersService::setUserAsOffline($userId);
     }
 
 

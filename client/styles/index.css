@@ -89,3 +89,25 @@
     color: var(--text-light);
     font-size: 30px;
 }
+
+
+.active-dot {
+    width: 10px;
+    height: 10px;
+    background-color: green;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border: 2px solid white; 
+}
+
+.avatar-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.message-status {
+    font-size: 10px;
+    margin-top: 2px;
+}

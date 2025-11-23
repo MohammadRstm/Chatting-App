@@ -4,6 +4,7 @@ require_once __DIR__ ."/../services/responseService.php";
 require_once __DIR__ ."/../logs/logMessage.php";
 require_once __DIR__ ."/../utils/getBodyData.php";
 require_once __DIR__ ."/../services/MessageService.php";
+require_once __DIR__ ."/../services/activeUsersService.php";
 
 class MessageController{
 
@@ -30,7 +31,11 @@ class MessageController{
 
         try{
             $allMessages = MessageService::getAllMessages($userId , $receiverId);
-            ResponseService::okResponse($allMessages);
+            $receiverActive = ActiveUsersService::getUserStatus($receiverId);
+            ResponseService::okResponse([
+                "allMessages" => $allMessages,
+                "receiverStatus" => $receiverActive
+            ]);
         }catch(Exception $ex){
             logMessage("FAILED TO GET ALL MESSAGES | ". $ex->getMessage());
             ResponseService::errorResponse("Failed to get all messages");
@@ -62,7 +67,11 @@ class MessageController{
         
         try{
             $newMessages = MessageService::getNewMessages($userId , $receiverId , $data["lastMessageTime"]);
-            ResponseService::okResponse($newMessages);
+            $receiverActive = ActiveUsersService::getUserStatus($receiverId);
+            ResponseService::okResponse([
+                "newMessages" => $newMessages,
+                "receiverActive" => $receiverActive
+            ]);
         }catch(Exception $ex){
             logMessage("MESSAGE CONTROLLER : FAILED TO GET NEW MESSAGES | ". $ex->getMessage());
             ResponseService::errorResponse("FAILED TO GET NEW MESSAGES");

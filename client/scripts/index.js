@@ -2,10 +2,12 @@ import { BASE_URL } from "../config.js";
 import { handleError } from "../utils/handleError.js";
 import { checkIfLoggedIn } from "../utils/checkIfLoggedIn.js";
 import { DEAFULT_PIC_PATH } from "../config.js";
+import { onLogout } from "../utils/onLogout.js";
 
 //Dom
 const popup = document.getElementById("error-popup"); 
 const textInput = document.getElementById("textInput");
+const logoutLinkElem = document.getElementById("logoutLink");
 
 
 // get token
@@ -17,15 +19,18 @@ const POLL_INTERVAL = 2000; // 2 seconds
 // states
 let messages = [];
 let lastMessageTime = null;
+let receiverStatus = false;
 
 const fetchMessages = async () =>{
     try{
         const results = await axios.get(`${BASE_URL}/message/getMessages/${token.id}/${SELECTED_USER_ID}`);
         if(results){
-            messages = results.data;
+            messages = results.data.allMessages;
             // render
-            renderMessages(token.id , messages);
+            renderMessages(messages);
             setLastMessageTime();
+            setRecieverStatus(results.data.receiverStatus);
+            console.log(results.data)
         }else{
             console.error("FAILED TO GET MESSAGES | ". results);
         }
@@ -65,13 +70,13 @@ const checkForNewMessages = async () =>{
         const results = await axios.post(`${BASE_URL}/message/getNewMessages/${token.id}/${SELECTED_USER_ID}` , {
             lastMessageTime
         });
-        if(results && results.data.length){
-            messages = [...messages , ...results.data];
-            // re-render
-            renderMessages(token.id , messages);
+        if(results && results.data.newMessages.length >= 0){
+            console.log(results.data)
+            messages = [...messages , ...results.data.newMessages];
+            setRecieverStatus(results.data.receiverActive);
+            renderMessages(messages);
         }else if(results === null){
-            console.log(results)
-            console.error("FAILED TO GET NEW MESSAGE(S)");
+            console.error("FAILED TO GET NEW MESSAGE(S)" + results);
         }
     }catch(err){
         handleError(err, popup);
@@ -86,13 +91,17 @@ const mountSendBtn = () =>{
     });
 }
 
-
-function renderMessages(currentUserId , messagesArray) {
+const renderMessages = (messagesArray) => {
     const chatContainer = document.querySelector(".chat-container");
     chatContainer.innerHTML = ""; // Clear chat before rendering
 
-    messagesArray.forEach(msg => {
-        const isSentByUser = msg.sender_user_id === currentUserId;
+    if (!messagesArray || messagesArray.length === 0) {
+        chatContainer.innerHTML = "No messages yet";
+        return;
+    }
+
+    messagesArray.forEach((msg, index) => {
+        const isSentByUser = msg.sender_user_id === token.id;
         const side = isSentByUser ? "right" : "left";
 
         // Main message wrapper
@@ -100,9 +109,22 @@ function renderMessages(currentUserId , messagesArray) {
         messageDiv.classList.add("message", side);
 
         // Avatar
+        const avatarWrapper = document.createElement("div");
+        avatarWrapper.classList.add("avatar-wrapper");
+
         const avatar = document.createElement("img");
         avatar.classList.add("avatar");
-        avatar.src = isSentByUser ? (token.profile_pic ?? DEAFULT_PIC_PATH) : DEAFULT_PIC_PATH; // replace with your dynamic avatar
+        avatar.src = isSentByUser ? (token.profile_pic ?? DEAFULT_PIC_PATH) : DEAFULT_PIC_PATH;
+
+        avatarWrapper.appendChild(avatar);
+
+        // Add green dot if receiver is active and this is the left message (receiver)
+        if (!isSentByUser && receiverStatus) {
+            console.log("h")
+            const greenDot = document.createElement("span");
+            greenDot.classList.add("active-dot"); // style this as green circle with CSS
+            avatarWrapper.appendChild(greenDot);
+        }
 
         // Text bubble
         const bubble = document.createElement("div");
@@ -114,19 +136,31 @@ function renderMessages(currentUserId , messagesArray) {
         timestamp.classList.add("timestamp");
         timestamp.textContent = formatTimestamp(msg.created_at);
 
-        // Bubble + timestamp wrapper
+        // Status (Read/Delivered) for last message sent by user
+        const status = document.createElement("div");
+        status.classList.add("message-status");
+
+        if (isSentByUser && index === messages.length - 1) {
+            status.textContent = receiverStatus ? "Read" : "Delivered";
+            status.style.color = receiverStatus ? "grey" : "black";
+        }
+
+        // Bubble + timestamp + status wrapper
         const bubbleWrapper = document.createElement("div");
         bubbleWrapper.classList.add("bubble-wrapper");
         bubbleWrapper.appendChild(bubble);
         bubbleWrapper.appendChild(timestamp);
+        if (isSentByUser && index === messages.length - 1) {
+            bubbleWrapper.appendChild(status);
+        }
 
-        // Append: different order depending on side
+        // Append in order depending on side
         if (side === "left") {
-            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(avatarWrapper);
             messageDiv.appendChild(bubbleWrapper);
         } else {
             messageDiv.appendChild(bubbleWrapper);
-            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(avatarWrapper);
         }
 
         chatContainer.appendChild(messageDiv);
@@ -136,26 +170,30 @@ function renderMessages(currentUserId , messagesArray) {
 
     // Auto-scroll to bottom
     chatContainer.scrollTop = chatContainer.scrollHeight;
-}
+};
 
-
-function formatTimestamp(datetime){
+const  formatTimestamp = (datetime)=>{
     const date = new Date(datetime);
     return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
 }
 
-function setLastMessageTime(){
+const  setLastMessageTime = () =>{
     if (messages && messages.length > 0) {
         const lastMsg = messages[messages.length - 1];
         lastMessageTime = lastMsg.created_at;
     }
 }
 
-
+const setRecieverStatus = (userStatus) =>{
+    if(userStatus !== null){
+        receiverStatus = userStatus;
+    }
+}
 
 const onInit = async () => {
     await fetchMessages();
     mountSendBtn();
+    onLogout(logoutLinkElem , token.id, axios);
     await checkForNewMessages();
 }
 
