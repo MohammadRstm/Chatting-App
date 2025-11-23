@@ -12,25 +12,24 @@
     <div class="signup-container">
         <h2>Create your account</h2>
 
-        <form>
             <label>Full Name</label>
-            <input type="text" placeholder="Enter your full name.." />
+            <input id="fullName" type="text" placeholder="Enter your full name.." />
 
             <label>Email</label>
-            <input type="email" placeholder="Enter your email.." />
+            <input id="email" type="email" placeholder="Enter your email.." />
 
             <label>Password</label>
-            <input type="password" placeholder="Enter your password.." />
+            <input id="password" type="password" placeholder="Enter your password.." />
 
             <label>Confirm password</label>
-            <input type="password" placeholder="Enter your password.." />
+            <input id="confirmPassword" type="password" placeholder="Enter your password.." />
 
             <div class="button-row">
-                <button type="submit" class="signup-btn">Signup</button>
+                <button id="signupBtn" class="signup-btn">Signup</button>
                 <span class="alt-text">Already have an account? <a href="./login.html">Login</a></span>
             </div>
-        </form>
     </div>
-
+    <script src="../scripts/packages/axios.min.js"></script>
+    <script src="../scripts/signup.js" type="module"></script>
 </body>
 </html>

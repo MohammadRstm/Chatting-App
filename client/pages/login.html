@@ -14,19 +14,20 @@
             <h2>Welcome Back!</h2>
 
             <label>Email</label>
-            <input type="email" placeholder="Enter your email..">
+            <input id="email" type="email" placeholder="Enter your email..">
 
             <label>Password</label>
-            <input type="password" placeholder="Enter your password..">
+            <input id="password" type="password" placeholder="Enter your password..">
 
             <div class="actions">
-                <button class="login-btn">Login</button>
+                <button id="loginBtn" class="login-btn">Login</button>
                 <span class="signup-text">
                     Don't have an account? <a href="./signup.html">SignUp</a>
                 </span>
             </div>
         </div>
     </div>
-
+    <script src="../scripts/packages/axios.min.js"></script>
+    <script src="../scripts/login.js" type="module"></script>
 </body>
 </html>
