@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+    <link rel="stylesheet" href="./styles/app.css">
+    <link rel="stylesheet" href="./styles/index.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">Chatt-App</span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="./pages/profile.html" class="nav-link">Profile</a>
+                <a href="./pages/login.html" class="nav-link">Logout</a>
+            </nav>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="chat-container">
+
+        <div class="message left">
+            <img src="user1.jpg" class="avatar">
+            <div class="bubble">Hello, how are you!</div>
+        </div>
+
+        <div class="message right">
+            <div class="bubble">I'm great, how about you</div>
+            <img src="user2.jpg" class="avatar">
+        </div>
+
+        <div class="message left">
+            <img src="user1.jpg" class="avatar">
+            <div class="bubble">Hello, how are you!</div>
+        </div>
+
+    </div>
+
+    <div class="input-section">
+        <input type="text" placeholder="Enter your message..." class="message-input">
+        <button class="send-btn">
+            <span>➤</span>
+        </button>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* The body is already styled globally — this only handles the card + inputs */
+.signup-container {
+    width: 500px;
+    padding: 40px 45px;
+    background: var(--tertiary); /* Soft yellow background */
+    border-radius: 25px;
+    text-align: left;
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.15);
+    border: 2px solid var(--secondary); /* Orange border */
+    margin: 40px auto; /* Prevent touching top of screen */
+}
+
+/* Ensures the page scrolls when content height exceeds viewport */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* card starts slightly lower */
+    padding-top: 40px;
+    padding-bottom: 40px;
+    overflow-y: auto;
+    height: auto; /* allow natural scrolling */
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--primary); /* strong red heading */
+}
+
+label {
+    font-size: 17px;
+    margin-bottom: 6px;
+    display: block;
+    color: var(--quaternary); /* deep blue labels */
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary); /* orange outline */
+    margin-bottom: 22px;
+    font-size: 16px;
+    background: #ffffff;
+    transition: 0.25s ease;
+}
+
+input:focus {
+    border-color: var(--primary); /* red on focus */
+    box-shadow: 0 0 6px rgba(191, 26, 26, 0.4);
+    outline: none;
+}
+
+.button-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.signup-btn {
+    padding: 12px 35px;
+    font-size: 17px;
+    background: var(--primary); /* red button */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.signup-btn:hover {
+    background: var(--secondary); /* orange hover */
+}
+
+.alt-text {
+    font-size: 15px;
+    color: var(--quaternary); /* deep blue */
+}
+
+.alt-text a {
+    color: var(--primary); /* red link */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.alt-text a:hover {
+    color: var(--secondary); /* orange hover */
+}
