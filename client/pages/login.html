@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="../styles/app.css">
+    <link rel="stylesheet" href="../styles/login.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="login-card">
+            <h2>Welcome Back!</h2>
+
+            <label>Email</label>
+            <input id="email" type="email" placeholder="Enter your email..">
+
+            <label>Password</label>
+            <input id="password" type="password" placeholder="Enter your password..">
+
+            <div class="actions">
+                <button id="loginBtn" class="login-btn">Login</button>
+                <span class="signup-text">
+                    Don't have an account? <a href="./signup.html">SignUp</a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div id="error-popup"  class="notification hidden"></div>
+
+    <script src="../scripts/packages/axios.min.js"></script>
+    <script src="../scripts/login.js" type="module"></script>
+</body>
+</html>

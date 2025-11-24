@@ -4,6 +4,7 @@ require_once __DIR__ ."/../services/responseService.php";
 require_once __DIR__ ."/../logs/logMessage.php";
 require_once __DIR__. "/../utils/getBodyData.php";
 require_once __DIR__ ."/../services/userService.php";
+require_once __DIR__ ."/../services/activeUsersService.php";
 
 
 class UserController{
@@ -27,6 +28,7 @@ class UserController{
                 "id"=> $userInfo["id"],
                 "email" => $userInfo["email"]
             ];
+            ActiveUsersService::setUserAsOnline($userInfo["id"]);
             ResponseService::okResponse($token);
         }catch(Exception $ex){
             logMessage("USER CONTROLLER | LOGIN | ". $ex->getMessage());
@@ -55,6 +57,20 @@ class UserController{
             logMessage("USER CONTROLLER | REGISTER USER | ". $ex->getMessage());
             ResponseService::errorResponse("Failed to signup user". $ex->getMessage());
         }        
+    }
+
+    public static function setAsOffline($userId){
+        if(!$userId){
+            ResponseService::errorResponse("user id not provided" , 400);
+        }
+
+        try{
+            UserService::setUserAsOffline($userId);
+            ResponseService::okResponse();
+        }catch(Exception $ex){
+            logMessage("USER CONTROLLER |   SET USER AS OFFLINE | ". $ex->getMessage());
+            ResponseService::errorResponse("Failed to set user as offline");
+        }
     }
 
     public static function editProfile($userId){

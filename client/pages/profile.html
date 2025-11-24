@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page - Mohammad Rostom</title>
+    <link rel="stylesheet" href="../styles/app.css">
+    <link rel="stylesheet" href="../styles/profile.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">Chatt-App</span>
+                <!-- <img class="logo-image" src="" alt="" /> -->
+            </a>
+
+            <nav class="nav-menu">
+                <a href="./profile.html" class="nav-link">Profile</a>
+                <a href="./login.html" class="nav-link">Logout</a>
+            </nav>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="profile-container">
+            <div class="profile-image">
+                <img id="profilePic" src="profile-photo.jpg" alt="N/A">
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-header">
+                    <h1 class="profile-name">Mohammad Rostom</h1>
+                    <button class="edit-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <p class="profile-email">mohammad@gmail.com</p>
+
+                <div class="bio-section">
+                    <label class="bio-label">Bio</label>
+                    <textarea class="bio-input" placeholder="Enter your bio"></textarea>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="error-popup"  class="notification hidden"></div>
+
+
+    <footer class="footer">
+        © 2025 MyApp — All rights reserved.
+    </footer>
+</body>
+</html>

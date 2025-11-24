@@ -1,0 +1,86 @@
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background-color: var(--tertiary); 
+    width: 430px;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: left;
+    box-shadow: 0 0 12px rgba(0,0,0,0.12);
+    border: 2px solid var(--secondary); 
+}
+
+.login-card h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary); 
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 17px;
+    color: var(--quaternary); 
+}
+
+input {
+    width: 100%;
+    height: 45px;
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    font-size: 15px;
+    border: 2px solid var(--secondary); 
+    border-radius: 10px;
+    background-color: white;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--primary); 
+    box-shadow: 0 0 6px rgba(191, 26, 26, 0.4);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.login-btn {
+    background-color: var(--quaternary); 
+    color: white;
+    padding: 12px 32px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.login-btn:hover {
+    background-color: var(--secondary); 
+}
+
+.signup-text {
+    font-size: 14px;
+    color: var(--quaternary);
+}
+
+.signup-text a {
+    color: var(--primary); 
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-text a:hover {
+    color: var(--secondary); 
+}

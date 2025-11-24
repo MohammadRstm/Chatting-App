@@ -1,0 +1,126 @@
+.main-content {
+    flex: 1;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.profile-container {
+    display: flex;
+    gap: 60px;
+    max-width: 900px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.profile-image {
+    flex-shrink: 0;
+}
+
+.profile-image img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profile-info {
+    flex: 1;
+    max-width: 500px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.profile-name {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--quaternary);
+}
+
+.edit-button {
+    background: none;
+    border-radius: 6px;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+}
+
+.edit-button:hover {
+    background-color: var(--secondary);
+    color: var(--text-light);
+}
+
+.profile-email {
+    font-size: 16px;
+    color: var(--primary);
+    margin-bottom: 30px;
+}
+
+.bio-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bio-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--quaternary);
+}
+
+.bio-input {
+    width: 100%;
+    min-height: 150px;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.2s ease;
+    border: 1px solid var(--secondary);
+    background-color: var(--tertiary);
+    color: var(--quaternary);
+}
+
+.bio-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: #fff7d5;
+}
+
+.bio-input::placeholder {
+    color: #aaa;
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .profile-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .profile-header {
+        justify-content: center;
+    }
+
+    .main-content {
+        padding: 40px 20px;
+    }
+}

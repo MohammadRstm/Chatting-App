@@ -5,7 +5,8 @@ $apis = [
         "login"=>"login",
         "signup" => "signup",
         "editProfile"=>"editProfile",
-        "getUserInfo" => "getUserData"
+        "getUserInfo" => "getUserData",
+        "setAsOffline" => "setAsOffline"
     ]],
     "message" => ["controller" => "messageController" , "reqMethod" =>[
         "saveMessage" => "saveMessage",
