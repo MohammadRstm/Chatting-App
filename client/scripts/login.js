@@ -25,7 +25,7 @@ const onLogIn = () =>{
                 localStorage.setItem("token" , JSON.stringify(token));
                 window.location.href = "../index.html";
             }else{
-                console.log("FAILED TO GET RESULTS |". results);
+                console.log("FAILED TO GET RESULTS |"+ results);
             }
         }catch(err){
             handleError(err , popup);

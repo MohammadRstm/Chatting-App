@@ -29,7 +29,7 @@ const onSignUp = () =>{
             if(resutls){
                 window.location.href = "./login.html";
             }else{
-                console.log("INVALID RESULTS " . resutls);
+                console.log("INVALID RESULTS " + resutls);
             }
         }catch(err){
             handleError(err , popup);
