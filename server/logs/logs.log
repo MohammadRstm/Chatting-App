@@ -210,3 +210,54 @@
 [2025-11-23 20:57:53] MESSAGE CONTROLLER : FAILED TO GET NEW MESSAGES | Commands out of sync; you can't run this command now
 [2025-11-23 20:57:54] MESSAGE CONTROLLER : FAILED TO GET NEW MESSAGES | Commands out of sync; you can't run this command now
 [2025-11-23 21:09:18] USER CONTROLLER | LOGIN | Wrong credentials
+[2025-11-24 03:31:42] RAW RESPONSE: {
+  "error": {
+    "message": "Incorrect API key provided: sk-proj-********************************************************************************************************************************************************o-EA. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "type": "invalid_request_error",
+    "code": "invalid_api_key",
+    "param": null
+  }
+}
+[2025-11-24 03:31:42] INVALID API RESPONSE FORMAT | {
+  "error": {
+    "message": "Incorrect API key provided: sk-proj-********************************************************************************************************************************************************o-EA. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "type": "invalid_request_error",
+    "code": "invalid_api_key",
+    "param": null
+  }
+}
+[2025-11-24 03:31:42] AI RESPONSE VALIDATION FAILED: Missing 'summary' key | Decoded: 
+[2025-11-24 03:32:03] RAW RESPONSE: {
+  "error": {
+    "message": "Incorrect API key provided: sk-proj-********************************************************************************************************************************************************o-EA. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "type": "invalid_request_error",
+    "code": "invalid_api_key",
+    "param": null
+  }
+}
+[2025-11-24 03:32:03] INVALID API RESPONSE FORMAT | {
+  "error": {
+    "message": "Incorrect API key provided: sk-proj-********************************************************************************************************************************************************o-EA. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "type": "invalid_request_error",
+    "code": "invalid_api_key",
+    "param": null
+  }
+}
+[2025-11-24 03:32:03] AI RESPONSE VALIDATION FAILED: Missing 'summary' key | Decoded: 
+[2025-11-24 03:32:42] RAW RESPONSE: {
+  "error": {
+    "message": "Incorrect API key provided: sk-proj-********************************************************************************************************************************************************o-EA. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "type": "invalid_request_error",
+    "code": "invalid_api_key",
+    "param": null
+  }
+}
+[2025-11-24 03:32:42] INVALID API RESPONSE FORMAT | {
+  "error": {
+    "message": "Incorrect API key provided: sk-proj-********************************************************************************************************************************************************o-EA. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "type": "invalid_request_error",
+    "code": "invalid_api_key",
+    "param": null
+  }
+}
+[2025-11-24 03:32:42] AI RESPONSE VALIDATION FAILED: Missing 'summary' key | Decoded: 

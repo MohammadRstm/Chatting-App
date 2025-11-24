@@ -3,12 +3,15 @@ import { handleError } from "../utils/handleError.js";
 import { checkIfLoggedIn } from "../utils/checkIfLoggedIn.js";
 import { DEAFULT_PIC_PATH } from "../config.js";
 import { onLogout } from "../utils/onLogout.js";
+import { typeText } from "../utils/typeText.js";
 
 //Dom
 const popup = document.getElementById("error-popup"); 
 const textInput = document.getElementById("textInput");
 const logoutLinkElem = document.getElementById("logoutLink");
-
+const aiModalBtnElem = document.getElementById("messageAiBtn");
+const aiModalElem = document.getElementById("aiModal");
+const aiSummaryBtn = document.getElementById("aiSummaryBtn");
 
 // get token
 const token = checkIfLoggedIn();
@@ -93,7 +96,7 @@ const mountSendBtn = () =>{
 
 const renderMessages = (messagesArray) => {
     const chatContainer = document.querySelector(".chat-container");
-    chatContainer.innerHTML = ""; // Clear chat before rendering
+    chatContainer.innerHTML = ""; 
 
     if (!messagesArray || messagesArray.length === 0) {
         chatContainer.innerHTML = "No messages yet";
@@ -104,11 +107,9 @@ const renderMessages = (messagesArray) => {
         const isSentByUser = msg.sender_user_id === token.id;
         const side = isSentByUser ? "right" : "left";
 
-        // Main message wrapper
         const messageDiv = document.createElement("div");
         messageDiv.classList.add("message", side);
 
-        // Avatar
         const avatarWrapper = document.createElement("div");
         avatarWrapper.classList.add("avatar-wrapper");
 
@@ -118,25 +119,21 @@ const renderMessages = (messagesArray) => {
 
         avatarWrapper.appendChild(avatar);
 
-        // Add green dot if receiver is active and this is the left message (receiver)
         if (!isSentByUser && receiverStatus) {
             console.log("h")
             const greenDot = document.createElement("span");
-            greenDot.classList.add("active-dot"); // style this as green circle with CSS
+            greenDot.classList.add("active-dot"); 
             avatarWrapper.appendChild(greenDot);
         }
 
-        // Text bubble
         const bubble = document.createElement("div");
         bubble.classList.add("bubble");
         bubble.textContent = msg.text;
 
-        // Timestamp
         const timestamp = document.createElement("div");
         timestamp.classList.add("timestamp");
         timestamp.textContent = formatTimestamp(msg.created_at);
 
-        // Status (Read/Delivered) for last message sent by user
         const status = document.createElement("div");
         status.classList.add("message-status");
 
@@ -145,7 +142,6 @@ const renderMessages = (messagesArray) => {
             status.style.color = receiverStatus ? "grey" : "black";
         }
 
-        // Bubble + timestamp + status wrapper
         const bubbleWrapper = document.createElement("div");
         bubbleWrapper.classList.add("bubble-wrapper");
         bubbleWrapper.appendChild(bubble);
@@ -154,7 +150,6 @@ const renderMessages = (messagesArray) => {
             bubbleWrapper.appendChild(status);
         }
 
-        // Append in order depending on side
         if (side === "left") {
             messageDiv.appendChild(avatarWrapper);
             messageDiv.appendChild(bubbleWrapper);
@@ -167,8 +162,8 @@ const renderMessages = (messagesArray) => {
     });
 
     setLastMessageTime();
+    toggleAiBtn();
 
-    // Auto-scroll to bottom
     chatContainer.scrollTop = chatContainer.scrollHeight;
 };
 
@@ -190,10 +185,66 @@ const setRecieverStatus = (userStatus) =>{
     }
 }
 
+const onAiSummary = () =>{
+    aiModalBtnElem.addEventListener('click' , async () =>{
+
+        const input = document.getElementById("aiMessageCount");
+        input.max = messages.length;  
+        input.value = 3;
+
+        aiModalElem.classList.remove("hidden");
+        aiBtnClick();// mount the button click for summary
+
+        document.getElementById("aiModalClose").addEventListener("click", () => {
+            aiModalElem.classList.add("hidden");
+        });
+    });
+}
+
+const aiBtnClick = () =>{
+    aiSummaryBtn.addEventListener("click" , async() =>{
+        const count = Number(document.getElementById("aiMessageCount").value);
+
+        if(count < 3){
+            return handleError(new Error("Minimum is 3 messages"), popup);
+        }
+        if(count > messages.length){
+            return handleError(new Error("Cannot exceed total messages"), popup);
+        }
+        // loading
+        const output = document.getElementById("aiSummaryOutput");
+        output.classList.remove("hidden");
+        output.innerHTML = "<i>Generating summary...</i>";
+
+        try{
+            const results = await axios.get(`${BASE_URL}/message/getMessagesSummary/${token.id}/${SELECTED_USER_ID}/${count}`);
+            console.log(results);
+            if(results){
+                output.innerHTML = "";
+                typeText(output, results.data , 10);
+            }else{
+                console.error("FAILED TO GET AI SUMMARY");
+            }
+        }catch(err){
+            handleError(err , popup);
+        }
+    });
+}
+
+const toggleAiBtn = () =>{
+    if(!messages || messages.length < 3){
+        aiModalBtnElem.disabled = true;
+    }else{
+        aiModalBtnElem.disabled = false;
+    }
+}
+
+
 const onInit = async () => {
     await fetchMessages();
     mountSendBtn();
     onLogout(logoutLinkElem , token.id, axios);
+    onAiSummary();
     await checkForNewMessages();
 }
 

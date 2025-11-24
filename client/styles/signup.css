@@ -1,24 +1,22 @@
-/* The body is already styled globally — this only handles the card + inputs */
 .signup-container {
     width: 500px;
     padding: 40px 45px;
-    background: var(--tertiary); /* Soft yellow background */
+    background: var(--tertiary); 
     border-radius: 25px;
     text-align: left;
     box-shadow: 0 0 14px rgba(0, 0, 0, 0.15);
-    border: 2px solid var(--secondary); /* Orange border */
-    margin: 40px auto; /* Prevent touching top of screen */
+    border: 2px solid var(--secondary); 
+    margin: 40px auto; 
 }
 
-/* Ensures the page scrolls when content height exceeds viewport */
 body {
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* card starts slightly lower */
+    align-items: flex-start; 
     padding-top: 40px;
     padding-bottom: 40px;
     overflow-y: auto;
-    height: auto; /* allow natural scrolling */
+    height: auto; /
 }
 
 h2 {
@@ -26,21 +24,21 @@ h2 {
     margin-bottom: 35px;
     font-size: 26px;
     font-weight: bold;
-    color: var(--primary); /* strong red heading */
+    color: var(--primary); 
 }
 
 label {
     font-size: 17px;
     margin-bottom: 6px;
     display: block;
-    color: var(--quaternary); /* deep blue labels */
+    color: var(--quaternary);
 }
 
 input {
     width: 100%;
     padding: 15px;
     border-radius: 10px;
-    border: 2px solid var(--secondary); /* orange outline */
+    border: 2px solid var(--secondary); 
     margin-bottom: 22px;
     font-size: 16px;
     background: #ffffff;
@@ -48,7 +46,7 @@ input {
 }
 
 input:focus {
-    border-color: var(--primary); /* red on focus */
+    border-color: var(--primary); 
     box-shadow: 0 0 6px rgba(191, 26, 26, 0.4);
     outline: none;
 }
@@ -62,7 +60,7 @@ input:focus {
 .signup-btn {
     padding: 12px 35px;
     font-size: 17px;
-    background: var(--primary); /* red button */
+    background: var(--quaternary); 
     color: white;
     border: none;
     border-radius: 10px;
@@ -71,20 +69,20 @@ input:focus {
 }
 
 .signup-btn:hover {
-    background: var(--secondary); /* orange hover */
+    background: var(--secondary); 
 }
 
 .alt-text {
     font-size: 15px;
-    color: var(--quaternary); /* deep blue */
+    color: var(--quaternary); 
 }
 
 .alt-text a {
-    color: var(--primary); /* red link */
+    color: var(--primary); 
     text-decoration: none;
     font-weight: 600;
 }
 
 .alt-text a:hover {
-    color: var(--secondary); /* orange hover */
+    color: var(--secondary);
 }

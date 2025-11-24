@@ -69,7 +69,7 @@
     font-size: 17px;
     border-radius: 40px;
     border: 2px solid var(--secondary);
-    background: var(--tertiary);
+    background: var(--primary);
     color: var(--quaternary);
     outline: none;
 }
@@ -111,3 +111,106 @@
     font-size: 10px;
     margin-top: 2px;
 }
+
+
+.ai-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: var(--primary);
+    color: var(--text-light);
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-btn svg {
+    pointer-events: none;
+}
+
+.ai-btn:hover {
+    background: #f7c948; /* same hover tone as your theme */
+    transform: scale(1.05);
+    transition: 0.15s ease-in-out;
+}
+
+/* ===== AI MODAL ===== */
+.ai-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.ai-modal.hidden {
+    display: none;
+}
+
+.ai-modal-content {
+    background: white;
+    width: 420px;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.3);
+}
+
+.ai-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.ai-modal-title {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.ai-input-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.ai-input {
+    width: 80%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+}
+
+.ai-summary-btn {
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: var(--primary);
+    border: none;
+    color: white;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.ai-summary-output {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 14px;
+    background: #f1f1f1;
+    text-align: left;
+}
+
+.ai-summary-output.hidden {
+    display: none;
+}
+

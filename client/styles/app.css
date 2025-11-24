@@ -1,8 +1,8 @@
 :root {
-    --primary: #BF1A1A;       
-    --secondary: #FF6C0C;    
-    --tertiary: #FFE08F;      
-    --quaternary: #060771;    
+    --primary: #EFECE3;       
+    --secondary: #8FABD4;    
+    --tertiary: #4A70A9;      
+    --quaternary: #000000;    
     --text-dark: #1a1a1a;
     --text-light: #ffffff;
 }
@@ -23,7 +23,7 @@ body {
 
 .header {
     height: 75px;
-    background-color: var(--primary);
+    background-color: var(--quaternary);
     box-shadow: 0 2px 4px rgba(0,0,0,0.2);
     position: sticky;
     top: 0;
@@ -81,8 +81,7 @@ body {
 }
 
 .nav-link:hover {
-    background-color: rgba(255,255,255,0.15);
-    color: #1a1a1a;
+    color: #8d8d8d;
 }
 
 .nav-link:active {
