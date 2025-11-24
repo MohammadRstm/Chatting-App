@@ -3,8 +3,9 @@ export function handleError(err, popUpElem) {
 
     if (err instanceof Error && !err.response) {// ==> client side validation 
         message = err.message;
+        console.log(err);
     }else if (err.response && err.response.data && err.response.data.error) {// ==> server side
-        message = err.response.data.error;
+        message = "Server error, please try again";
         console.error("SERVER ERROR:", err.response.data.error);
     }else {
         message = "Network error, please try again later";
